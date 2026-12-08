@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>素材制作与投放工作流调研问卷</title>
+<style>
+:root{--navy:#12264a;--blue:#2f6bff;--blue-l:#eaf1ff;--orange:#f5841f;--orange-l:#fff3e6;--green:#1aa36f;--green-l:#e6f6ef;--bg:#f4f6fb;--line:#dde3f0;--txt:#26324d;--sub:#6a7488}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .bar{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;color:var(--navy);white-space:nowrap}
+.prog{flex:1;display:flex;align-items:center;gap:10px}
+.progbar{flex:1;height:8px;background:#e6ebf5;border-radius:8px;overflow:hidden}
+.progbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#5f93ff);transition:width .3s}
+#pt{font-size:13px;color:var(--sub);min-width:70px;text-align:right}
+#saved{font-size:12px;color:var(--green);opacity:0;transition:opacity .3s;white-space:nowrap}
+#saved.on{opacity:1}
+main{max-width:980px;margin:0 auto;padding:24px 20px 80px}
+.hero{background:linear-gradient(135deg,#12264a,#2a4a8f);color:#fff;border-radius:18px;padding:30px 32px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px}
+.hero p{margin:6px 0;opacity:.92}
+.hero .tips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero .tips span{background:rgba(255,255,255,.14);border-radius:20px;padding:4px 14px;font-size:13px;color:#ffb04d}
+.sec{background:#fff;border-radius:18px;padding:26px 30px;margin-bottom:22px;box-shadow:0 2px 10px rgba(30,50,100,.05)}
+.sec>h2{margin:0 0 4px;font-size:21px;color:var(--navy);display:flex;align-items:center;gap:12px}
+.sec>h2 .no{background:var(--blue);color:#fff;border-radius:10px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+.sec>.intro{color:var(--sub);margin:4px 0 18px}
+.block{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;background:#fcfdff}
+.block>h3{margin:0 0 2px;font-size:17px;color:var(--navy)}
+.block>h3 .tag{font-size:12px;background:var(--blue-l);color:var(--blue);border-radius:6px;padding:2px 8px;margin-right:8px;font-weight:600;vertical-align:2px}
+.block>.sub{color:var(--sub);font-size:13.5px;margin-bottom:10px}
+.eg{background:#fffbea;border:1px dashed #f0cf6b;border-radius:10px;padding:8px 14px;font-size:13px;color:#7a5a00;margin:8px 0 14px}
+.eg b{color:#5c4300}
+.q{margin:18px 0 6px}
+.q>.lab{font-weight:600;margin-bottom:4px}
+.q>.lab .n{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;font-size:12px;padding:0 7px;margin-right:8px;line-height:20px}
+.q>.lab .req{color:#e0443a;margin-left:4px}
+.q>.hint{font-size:13px;color:var(--sub);margin:-2px 0 6px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:9px 12px;border:1px solid #cfd7e8;border-radius:10px;font:inherit;color:var(--txt);background:#fff;outline:none;transition:border .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+textarea{resize:vertical;min-height:70px}
+.ctl-number{display:flex;align-items:center;gap:8px}
+.ctl-number input{max-width:160px}
+.unit{color:var(--sub);font-size:13px;white-space:nowrap}
+.ctl-select select{max-width:360px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:6px 14px;border:1px solid #cfd7e8;border-radius:20px;background:#fff;font-size:14px;transition:all .12s}
+.chip:hover span{border-color:var(--blue)}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(47,107,255,.25)}
+.pain .chip input:checked+span{background:var(--orange);border-color:var(--orange)}
+.other{margin-top:8px;max-width:420px}
+.scale{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.scale small{color:var(--sub)}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px}
+.numgrid .cell label{display:block;font-size:13px;color:var(--sub);margin-bottom:2px}
+.numgrid .cell div{display:flex;align-items:center;gap:6px}
+.tbl{overflow-x:auto}
+table.mx{border-collapse:collapse;width:100%;min-width:720px;font-size:13.5px}
+.mx th{background:var(--blue-l);color:var(--navy);padding:8px 10px;text-align:left;border:1px solid var(--line)}
+.mx td{padding:6px 8px;border:1px solid var(--line);vertical-align:middle}
+.mx td.rl{font-weight:600;background:#f8faff;white-space:nowrap}
+.mx select,.mx input{padding:6px 8px;border-radius:8px}
+.cards{display:grid;gap:14px;margin-top:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.card>.ch{font-weight:700;color:var(--navy);margin-bottom:2px}
+.card>.cd{font-size:12.5px;color:var(--sub);margin-bottom:6px}
+.card .q{margin:12px 0 4px}
+.card .q>.lab{font-weight:500;font-size:14px}
+.addrow{display:flex;gap:8px;margin-top:10px;max-width:460px}
+.addrow button{white-space:nowrap}
+.empty{color:var(--sub);font-size:13px;padding:10px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 18px;background:var(--blue);color:#fff;font-weight:600}
+button.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+button.gray{background:#eef1f7;color:var(--sub)}
+button:hover{filter:brightness(1.06)}
+.flowwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;padding:8px;background:#fff;margin:6px 0 14px}
+.flowwrap svg{width:100%;min-width:760px;height:auto;display:block}
+.submit{text-align:center}
+.submit p{color:var(--sub)}
+.submit .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:rgba(18,38,74,.94);color:#fff;padding:10px 20px;border-radius:24px;opacity:0;pointer-events:none;transition:all .25s;z-index:60;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#modal{position:fixed;inset:0;background:rgba(10,20,45,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+#modal.on{display:flex}
+#modal .box{background:#fff;border-radius:18px;padding:28px 30px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+#modal h3{margin:0 0 8px;font-size:20px;color:var(--navy)}
+#modal .steps{background:var(--green-l);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:14px}
+#modal .btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+@media(max-width:640px){.sec{padding:20px 16px}.hero{padding:22px 18px}.hero h1{font-size:21px}.brand{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <div class="brand">工作流调研问卷</div>
+  <div class="prog"><div class="progbar"><i id="pb"></i></div><span id="pt">已填 0%</span></div>
+  <span id="saved">已自动保存</span>
+</div></header>
+
+<main>
+  <section class="hero">
+    <h1>素材制作与投放工作流调研</h1>
+    <p>我们想弄清楚：你们现在是怎么做素材、怎么投放、怎么复盘，用了哪些工具，哪里最费劲。这样我们做的工具才能真正帮上忙。</p>
+    <p>没有标准答案，照实写就行。</p>
+    <div class="tips"><span>大约 5 分钟</span><span>有*必填，没有则选填</span><span>填完复制答案，发微信给我们</span></div>
+  </section>
+
+  <div id="app"></div>
+
+  <section class="sec submit" id="submit">
+    <h2 style="justify-content:center">填完了？</h2>
+    <p>点下面的按钮，会整理出你的答案。然后复制，粘贴发微信给对接你的同事就可以了，谢谢！</p>
+    <div class="btns">
+      <button id="btnFinish">整理我的答案</button>
+      <button class="gray" id="btnClear">清空重填</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<div id="modal"><div class="box">
+  <h3>答案整理好了，发给我们吧</h3>
+  <div id="mSummary" style="color:var(--sub);font-size:14px"></div>
+  <div class="steps"><b>怎么发给我们：</b><br>① 点下面的绿色按钮「复制答案」<br>② 到微信里长按输入框，点粘贴<br>③ 发给对接你的同事，就完成了</div>
+  <div class="btns">
+    <button id="cpTxt" style="background:#1aa36f">① 复制答案（发微信给我们）</button>
+    <button class="ghost" id="dlCsv">下载表格文件（可选）</button>
+    <button class="ghost" id="dlJson" style="display:none">备份</button>
+    <button class="gray" id="mClose">先回去改改</button>
+  </div>
+</div></div>
+
+<template id="flowTpl"><svg viewBox="0 0 1380 485" xmlns="http://www.w3.org/2000/svg" class="flow-svg" font-family="PingFang SC, Microsoft YaHei, Helvetica, Arial, sans-serif" role="img" aria-label="制作-投放-复盘工作流示意图"><defs><marker id="ahBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6bff"/></marker><marker id="ahOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f5841f"/></marker><marker id="ahGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1aa36f"/></marker><marker id="ahGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker></defs><rect x="40" y="50" width="660" height="410" rx="16" fill="#eaf1ff"/><text x="370.0" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#2f6bff" letter-spacing="3">制作</text><rect x="712" y="50" width="196" height="410" rx="16" fill="#fff3e6"/><text x="810.0" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#f5841f" letter-spacing="3">投放</text><rect x="922" y="50" width="438" height="410" rx="16" fill="#e6f6ef"/><text x="1141.0" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#1aa36f" letter-spacing="3">复盘 · 沉淀</text><path d="M1250,200 V108 H100 V197" fill="none" stroke="#1aa36f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ahGreen)"/><rect x="520" y="94" width="310" height="28" rx="14" fill="#fff" stroke="#1aa36f"/><text x="675" y="113" text-anchor="middle" font-size="13" font-weight="600" fill="#1aa36f">循环：跑通的框架 + 沉淀的素材 → 新一轮补充测试</text><path d="M150,200 V152 H590 V197" fill="none" stroke="#2f6bff" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ahBlue)"/><rect x="250.0" y="138" width="240" height="28" rx="14" fill="#fff" stroke="#2f6bff"/><text x="370.0" y="157" text-anchor="middle" font-size="13" font-weight="600" fill="#2f6bff">匹配度够 → 直接用库存素材混剪</text><rect x="60" y="200" width="180" height="130" rx="14" fill="#fff" stroke="#2f6bff" stroke-width="2"/><circle cx="88" cy="230" r="14" fill="#2f6bff"/><text x="88" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1</text><text x="110" y="237" font-size="19" font-weight="700" fill="#12264a">找参考·盘点</text><text x="78" y="272" font-size="13" fill="#44506a">看大盘爆款</text><text x="78" y="294" font-size="13" fill="#44506a">复盘现有素材库</text><text x="78" y="316" font-size="13" fill="#44506a">梳理框架·匹配库存</text><line x1="243" y1="265" x2="277" y2="265" stroke="#12264a" stroke-width="2" marker-end="url(#ahGray)"/><rect x="280" y="200" width="180" height="130" rx="14" fill="#fff" stroke="#2f6bff" stroke-width="2"/><circle cx="308" cy="230" r="14" fill="#2f6bff"/><text x="308" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">2</text><text x="330" y="237" font-size="19" font-weight="700" fill="#12264a">先做一批</text><text x="298" y="272" font-size="13" fill="#44506a">匹配度差得远时</text><text x="298" y="294" font-size="13" fill="#44506a">搬运 / AI复刻</text><text x="298" y="316" font-size="13" fill="#44506a">做出来先拿去测</text><line x1="463" y1="265" x2="497" y2="265" stroke="#12264a" stroke-width="2" marker-end="url(#ahGray)"/><rect x="500" y="200" width="180" height="130" rx="14" fill="#fff" stroke="#2f6bff" stroke-width="2"/><circle cx="528" cy="230" r="14" fill="#2f6bff"/><text x="528" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3</text><text x="550" y="237" font-size="19" font-weight="700" fill="#12264a">混剪出量</text><text x="518" y="272" font-size="13" fill="#44506a">老素材批量混剪</text><text x="518" y="294" font-size="13" fill="#44506a">一天能出多少条</text><text x="518" y="316" font-size="13" fill="#44506a">重复度怎么压</text><line x1="683" y1="265" x2="717" y2="265" stroke="#12264a" stroke-width="2" marker-end="url(#ahGray)"/><rect x="720" y="200" width="180" height="130" rx="14" fill="#fff" stroke="#f5841f" stroke-width="2"/><circle cx="748" cy="230" r="14" fill="#f5841f"/><text x="748" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">4</text><text x="770" y="237" font-size="19" font-weight="700" fill="#12264a">投放测试</text><text x="738" y="272" font-size="13" fill="#44506a">素材上线跑量</text><text x="738" y="294" font-size="13" fill="#44506a">看数据</text><text x="738" y="316" font-size="13" fill="#44506a">放量 / 关停</text><line x1="903" y1="265" x2="937" y2="265" stroke="#12264a" stroke-width="2" marker-end="url(#ahGray)"/><rect x="940" y="200" width="180" height="130" rx="14" fill="#fff" stroke="#1aa36f" stroke-width="2"/><circle cx="968" cy="230" r="14" fill="#1aa36f"/><text x="968" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">5</text><text x="990" y="237" font-size="19" font-weight="700" fill="#12264a">数据复盘</text><text x="958" y="272" font-size="13" fill="#44506a">内部看数据</text><text x="958" y="294" font-size="13" fill="#44506a">哪些素材跑通了</text><text x="958" y="316" font-size="13" fill="#44506a">为什么跑通</text><line x1="1123" y1="265" x2="1157" y2="265" stroke="#12264a" stroke-width="2" marker-end="url(#ahGray)"/><rect x="1160" y="200" width="180" height="130" rx="14" fill="#fff" stroke="#1aa36f" stroke-width="2"/><circle cx="1188" cy="230" r="14" fill="#1aa36f"/><text x="1188" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">6</text><text x="1210" y="237" font-size="19" font-weight="700" fill="#12264a">沉淀素材库</text><text x="1178" y="272" font-size="13" fill="#44506a">好素材、好框架入库</text><text x="1178" y="294" font-size="13" fill="#44506a">下次直接拿来用</text><text x="260" y="286" text-anchor="middle" font-size="11" fill="#5b6577">差距大</text><text x="60" y="352" font-size="13" font-weight="700" fill="#12264a">▍常见做法和工具（仅供参考，以你们实际为准）</text><rect x="60" y="360" width="180" height="90" rx="10" fill="#ffffff" stroke="#cfd8ea"/><text x="72" y="386" font-size="12" fill="#2b3550">爆款从哪看：妙思、飞瓜</text><text x="72" y="410" font-size="12" fill="#2b3550">框架梳理：人工 / AI工具</text><text x="72" y="434" font-size="12" fill="#2b3550">素材匹配：人工 / 工具</text><rect x="280" y="360" width="180" height="90" rx="10" fill="#ffffff" stroke="#cfd8ea"/><text x="292" y="386" font-size="12" fill="#2b3550">搬运：人工 / 工具</text><text x="292" y="410" font-size="12" fill="#2b3550">AI复刻：无限画布等</text><text x="292" y="434" font-size="12" fill="#2b3550">模型：Seedance、即梦等</text><rect x="500" y="360" width="180" height="90" rx="10" fill="#ffffff" stroke="#cfd8ea"/><text x="512" y="386" font-size="12" fill="#2b3550">人工混剪</text><text x="512" y="410" font-size="12" fill="#2b3550">工具混剪：筷子、飞流等</text><text x="512" y="434" font-size="12" fill="#2b3550">一天能出多少条？</text><rect x="720" y="360" width="180" height="90" rx="10" fill="#ffffff" stroke="#cfd8ea"/><text x="732" y="386" font-size="12" fill="#2b3550">ADQ直投</text><text x="732" y="410" font-size="12" fill="#2b3550">AdBuddy</text><text x="732" y="434" font-size="12" fill="#2b3550">创量、小飞机等第三方</text><rect x="940" y="360" width="180" height="90" rx="10" fill="#ffffff" stroke="#cfd8ea"/><text x="952" y="386" font-size="12" fill="#2b3550">WorkBuddy、AdBuddy</text><text x="952" y="410" font-size="12" fill="#2b3550">豆包、元宝等AI工具</text><text x="952" y="434" font-size="12" fill="#2b3550">人工看报表</text><rect x="1160" y="360" width="180" height="90" rx="10" fill="#ffffff" stroke="#cfd8ea"/><text x="1172" y="386" font-size="12" fill="#2b3550">云管家等素材库</text><text x="1172" y="410" font-size="12" fill="#2b3550">网盘 / 本地文件夹</text><text x="1172" y="434" font-size="12" fill="#2b3550">有没有打标签？</text></svg></template>
+
+<script>
+/* ================= 题目配置 ================= */
+const STEPS=['① 找参考·盘点','② 先做一批（搬运/AI复刻）','③ 混剪出量','④ 投放测试','⑤ 数据复盘','⑥ 沉淀素材库'];
+const Q=(type,id,label,o={})=>({type,id,key:id,label,...o});
+// 每个环节统一：解决了什么（一行）+ 痛点（点选）
+const painQs=(p,opts,eg,solvedRequired=false)=>[
+  Q('text',p+'_solved',solvedRequired?'这样做，帮你们解决了什么？（一句话，必填）':'这样做，帮你们解决了什么？（一句话，可不填）',{placeholder:eg||'',required:solvedRequired}),
+  Q('multi',p+'_pain','现在最大的痛点是什么？（必填，可多选）',{options:opts,other:true,cls:'pain',required:true})
+];
+// 工具＝人打开操作的软件/平台；大模型＝工具背后调用的模型
+const TOOL_FRAME=['妙思','飞瓜','蝉妈妈','WorkBuddy','豆包','元宝'];
+const MODEL_LIST=['Kimi','Seedance','HY4（腾讯混元）','Minimax','DeepSeek','ChatGPT','通义千问','Claude'];
+const MODEL_VIDEO=['Seedance','Seedream','HY4（腾讯混元）','Minimax','Sora','Veo','Nano Banana','Midjourney','通义万相'];
+// 没选妙思时的必填追问：follow=依赖的题目id
+const MIAOSI_OPTS=['妙思里的素材太少','妙思产出效果不好','不知道妙思 / 没听说过','妙思价格太贵','妙思不好用 / 操作复杂','一直在用其他工具'];
+const MIAOSI_IMPROVE=['素材 / 创意库再多一些','生成效果再好一点','价格再便宜一点','操作再简单一点','生成速度再快一点','和投放数据打通','支持更多风格 / 场景'];
+// why=没选妙思时出现；improve=选了妙思时出现
+const followQ=(reason,watch,label)=>Q('multi',reason,label,{options:MIAOSI_OPTS,other:true,follow:watch,fmode:'why',cls:'pain'});
+const improveQ=(reason,watch)=>Q('multi',reason,'你选了妙思，妙思还有哪里需要改进？（必填，可多选）',{options:MIAOSI_IMPROVE,other:true,follow:watch,fmode:'improve'});
+const SEC=[
+{id:'A',title:'先认识一下',intro:'只要 3 项。',blocks:[{title:'基本信息',qs:[
+  Q('text','A_company','公司 / 品牌名称',{required:true}),
+  Q('text','A_name','你的姓名',{required:true}),
+  Q('text','A_contact','联系方式（微信或手机，方便我们回访）')
+]}]},
+
+{id:'B',title:'整体流程',intro:'先看下面这张图，是我们理解的一般流程。后面按这 6 步问你们的做法。',flow:true,blocks:[{title:'和你们的实际情况一样吗？',qs:[
+  Q('textarea','B_diff','你们的流程和图上有什么不一样？（必填，一致请写“一致”）',{rows:2,required:true,placeholder:'例：多了一步外包剪辑；没有“先做一批”这一步；若与图一致请写“一致”'})
+]}]},
+
+{id:'C',title:'素材制作',intro:'分三步。每一步：你们怎么做、用什么工具、解决了什么、卡在哪。没做的跳过。',blocks:[
+ {tag:'第一步',title:'看爆款 + 盘点自己的素材库',sub:'工具不在选项里，点“其他”直接写名字。',
+  eg:'<b>怎么填：</b>“解决了什么”写好处，如“每天10分钟能看完当天爆款”。痛点点选，没有的写在“其他”里。',qs:[
+  Q('multi','C1_source','爆款素材从哪里看？（必填，可多选）',{options:['妙思','飞瓜','蝉妈妈','广大大','自己刷抖音 / 视频号 / 小红书','微信广告后台','同行 / 代理商分享'],other:true,required:true}),
+  followQ('C1_source_why','C1_source','上面没选妙思，主要是因为？（必填，可多选）'),
+  improveQ('C1_source_improve','C1_source'),
+  Q('single','C1_frame_how','把爆款拆成框架（开头怎么抓人、中间讲什么、结尾怎么促单），怎么做？（必填，选“没做这一步”也可）',{options:['全靠人工','人工 + AI大模型','第三方工具','没做这一步'],required:true}),
+  Q('multi','C1_frame_tool','拆框架用的工具',{options:TOOL_FRAME,other:true}),
+  followQ('C1_frame_tool_why','C1_frame_tool','上面没选妙思，主要是因为？（必填，可多选）'),
+  improveQ('C1_frame_tool_improve','C1_frame_tool'),
+  Q('multi','C1_frame_model','拆框架用的大模型',{options:MODEL_LIST,other:true}),
+  Q('single','C1_match_how','拆好框架后，对照自己的素材库找能用的素材，怎么做？',{options:['人工翻素材库','用工具自动匹配','让AI帮忙对照','没做这一步']}),
+  Q('multi','C1_match_tool','素材匹配用的工具',{options:['云管家','飞书 / 多维表格','Excel','网盘文件夹'],other:true}),
+  ...painQs('C1',['不知道参考谁的素材','不知道怎么扒脚本','拆出来的框架太泛，不好用','素材库太乱，找不到','第三方工具太贵舍不得买','人少，没人专门做'],'例：每天看一个榜单就够，不用到处刷')
+ ]},
+ {tag:'第二步',title:'匹配度差得远时，先做一批（搬运 / AI复刻）',sub:'“工具”是做图做视频的软件，“大模型”是背后出画面的AI，都可选可写。',qs:[
+  Q('multi','C2_tool','搬运 / AI复刻用的工具（必填，可多选）',{options:['妙思','剪映','即梦','可灵','海螺','Vidu','ComfyUI','扣子','数字人工具','WorkBuddy','豆包','元宝','外包 / 代理做'],other:true,required:true,hint:'工具＝你打开操作的软件或平台；它调用的AI模型在下面一题选。无限画布类请在“其他”写具体产品名。'}),
+  followQ('C2_tool_why','C2_tool','上面没选妙思，主要是因为？（必填，可多选）'),
+  improveQ('C2_tool_improve','C2_tool'),
+  Q('multi','C2_model','用到的大模型',{options:MODEL_VIDEO,other:true,hint:'大模型＝工具背后调用的AI，如 Seedance、HY4、Minimax。'}),
+  ...painQs('C2',['不知道怎么搬运 / 复刻','人物或产品对不上（变形、包装不对）','画面一看就是AI，显得假','抽卡太多，浪费钱','不会写提示词','审核不通过','第三方工具太贵舍不得买','人少，没人专门做'],'例：AI一天能多出20条测试素材')
+ ]},
+ {tag:'第三步',title:'上线后：复盘、沉淀、混剪',sub:'',qs:[
+  Q('multi','C3_review_tool','复盘用什么工具？（必填，可多选）',{options:['WorkBuddy','AdBuddy','豆包','元宝','ADQ后台','人工看Excel / 报表'],other:true,required:true}),
+  Q('multi','C3_review_model','复盘用到的大模型？',{options:MODEL_LIST,other:true}),
+  Q('multi','C3_store_tool','好素材沉淀在哪？',{options:['云管家','网盘（微盘 / 飞书等）','电脑本地文件夹'],other:true}),
+  ...painQs('C3a',['数据散在好几个地方','看完数据，不知道怎么改素材','复盘结论没记下来','素材越存越多，找不到','没人整理','第三方工具太贵舍不得买','人少，没时间做'],'例：AI直接告诉我哪条素材该放量'),
+  Q('multi','C3_mix_tool','混剪用什么？（必填，可多选）',{options:['全靠人工剪','筷子','飞流','剪映'],other:true,required:true}),
+  Q('numgrid','C3_mix_num','混剪产量（大概就行）',{unit:'条',items:[{key:'man',label:'人工：一个人一天能混剪几条'},{key:'tool',label:'工具：一天能出几条'}]}),
+  Q('single','C3_mix_enough','混剪的数量，符合预期吗？',{options:['够用','基本够用','有点不够','差很多，明显不够']}),
+  ...painQs('C3b',['人少导致每天的素材产出少','第三方工具太贵舍不得买','第三方工具的混剪能力不如预期','不知道怎么降低混剪的创意重复度','混剪出来质量差、前后不连贯','怕平台判重复、限流'],'例：以前1人1天混剪20条，现在能到200条',true)
+ ]}
+]},
+
+{id:'D',title:'投放',intro:'选出你们用的投放工具，选中后会出现填写框。',blocks:[{title:'投放工具',qs:[
+  Q('cards','D_tools','你们用哪些投放工具？（可多选）',{pick:true,addLabel:'其他工具，直接输入名字后点“添加”',options:[
+    {key:'adq',label:'ADQ 直投',desc:'直接在广告后台投放'},
+    {key:'adbuddy',label:'AdBuddy',desc:''},
+    {key:'chuangliang',label:'创量',desc:'第三方'},
+    {key:'xiaofeiji',label:'小飞机',desc:'第三方'},
+    {key:'othertool',label:'其他投放工具',desc:'可在下方添加'}],
+   fields:[
+    Q('text','solved','用它解决了什么？（一句话）',{placeholder:'例：批量建计划，从10分钟缩到1分钟'}),
+    Q('multi','pain','希望它改进的痛点（可多选）',{cls:'pain',options:['建计划太慢、太繁琐','跑量不稳定，起量难','素材衰退太快，补素材跟不上','数据看不全、看不明白','不知道哪条素材该放量或关停','投放和素材团队脱节','价格太贵'],other:true})
+   ]})
+]}]},
+
+{id:'E',title:'工具缺口',intro:'不按产品逐个问，只问你们觉得缺什么。',blocks:[{title:'哪些地方没有合适的工具',qs:[
+  Q('multi','E_lack','哪些环节现在没有合适的工具？',{options:STEPS}),
+  Q('text','E_lack_tool','你选的没有合适工具的环节，市面上你觉得最贴近你需求的是哪个？',{placeholder:'例：⑤数据复盘用豆包上传表格分析',hint:'工具或大模型都可以，写具体名字'}),
+  Q('textarea','E_lack_pain','它解决了你什么痛点？',{rows:2,placeholder:'例：上传表格就能自动出结论，不用自己一行行看'})
+]}]},
+
+{id:'F',title:'未来想法',intro:'最后 3 个问题。',blocks:[{title:'未来构想',qs:[
+  Q('textarea','F_vision','未来半年到一年，你希望素材和投放做成什么样？（必填）',{rows:2,placeholder:'例：每天稳定上线100条新素材；复盘能自动出结论',required:true}),
+  Q('multi','F_top3','最想优先解决的事，选 3 项',{max:3,options:['素材产量上不去','爆款拆解','AI复刻质量','混剪重复度高','投放效率低','数据复盘','素材管理混乱','工具费用太高','人手不够'],other:true,cls:'pain'})
+]}]}
+];
+
+/* ================= 状态与工具 ================= */
+const KEY='survey_workflow_v1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+let st;function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}const s=$('#saved');s.classList.add('on');clearTimeout(st);st=setTimeout(()=>s.classList.remove('on'),1200)}
+const allQs=[];SEC.forEach(s=>s.blocks.forEach(b=>b.qs.forEach(q=>allQs.push({sec:s,block:b,q}))));
+const cardItems=q=>[...q.options,...((state[q.id+'|custom'])||[])];
+
+/* ================= 渲染 ================= */
+function chip(type,path,value,text,extra={}){
+  const l=el('label','chip'),i=el('input');i.type=type;i.name=path;i.value=value;i.dataset.path=path;
+  Object.entries(extra).forEach(([k,v])=>i.dataset[k]=v);
+  const v=state[path];
+  i.checked=type==='radio'?v===value:(Array.isArray(v)&&v.includes(value));
+  l.append(i,el('span','',esc(text)));return l}
+function control(path,f){
+  const w=el('div','ctl ctl-'+f.type),v=state[path];
+  if(f.type==='text'||f.type==='number'){
+    const i=el('input');i.type=f.type;i.dataset.path=path;i.placeholder=f.placeholder||'';i.value=v??'';
+    if(f.type==='number'){i.min=0;i.step='any';i.inputMode='decimal'}
+    w.append(i);if(f.unit)w.append(el('span','unit',f.unit));
+  }else if(f.type==='textarea'){
+    const i=el('textarea');i.dataset.path=path;i.rows=f.rows||3;i.placeholder=f.placeholder||'';i.value=v??'';w.append(i);
+  }else if(f.type==='select'){
+    const s=el('select');s.dataset.path=path;s.append(new Option('请选择',''));f.options.forEach(o=>s.append(new Option(o,o)));s.value=v||'';w.append(s);
+  }else if(f.type==='single'||f.type==='multi'){
+    const c=el('div','chips '+(f.cls||''));
+    f.options.forEach(o=>c.append(chip(f.type==='single'?'radio':'checkbox',path,o,o,f.max?{max:f.max}:{})));
+    w.append(c);
+    if(f.other){const o=el('input','other');o.type='text';o.dataset.path=path+'|other';o.placeholder='其他（请写出名称或内容）';o.value=state[path+'|other']||'';w.append(o)}
+  }else if(f.type==='scale'){
+    const s=el('div','scale');if(f.lo)s.append(el('small','',esc(f.lo)));
+    const c=el('div','chips');[1,2,3,4,5].forEach(n=>c.append(chip('radio',path,String(n),String(n))));s.append(c);
+    if(f.hi)s.append(el('small','',esc(f.hi)));w.append(s);
+  }
+  return w}
+let qn=0;
+function qWrap(q,path,sub){
+  const d=el('div','q');d.dataset.qid=q.id;if(q.follow){d.dataset.follow=q.follow;d.dataset.fmode=q.fmode||'why';}
+  const lab=el('div','lab',(sub?'':`<span class="n">Q${++qn}</span>`)+esc(q.label)+(q.required?'<span class="req">*</span>':''));
+  d.append(lab);if(q.hint)d.append(el('div','hint',esc(q.hint)));
+  d.append(control(path,q));return d}
+function renderQ(qid){const o=allQs.find(x=>x.q.id===qid);const box=document.getElementById('qbox-'+qid);box.innerHTML='';fillCards(o.q,box)}
+function fillCards(q,box){
+  const items=cardItems(q);const pk=state[q.id+'|picked']||[];
+  if(q.pick){
+    const c=el('div','chips');items.forEach(it=>c.append(chip('checkbox',q.id+'|picked',it.key,it.label,{rerender:q.id})));box.append(c);
+    const r=el('div','addrow');const i=el('input');i.type='text';i.placeholder=q.addLabel||'其他，输入名称';i.id='add-'+q.id;
+    const b=el('button','ghost','添加');b.type='button';b.dataset.add=q.id;r.append(i,b);box.append(r);
+  }
+  const list=q.pick?items.filter(it=>pk.includes(it.key)):items;
+  const cs=el('div','cards');
+  if(q.pick&&!list.length)cs.append(el('div','empty','先在上面选择，选中的工具会在这里出现填写框'));
+  list.forEach(it=>{
+    const c=el('div','card');c.append(el('div','ch',esc(it.label)));if(it.desc)c.append(el('div','cd',esc(it.desc)));
+    q.fields.forEach(f=>c.append(qWrap(f,`${q.id}|${it.key}|${f.key}`,true)));cs.append(c)});
+  box.append(cs)}
+function renderQuestion(q){
+  if(q.type==='cards'){
+    const d=el('div','q');d.append(el('div','lab',`<span class="n">Q${++qn}</span>${esc(q.label)}`));
+    if(q.hint)d.append(el('div','hint',esc(q.hint)));
+    const box=el('div');box.id='qbox-'+q.id;fillCards(q,box);d.append(box);return d}
+  if(q.type==='numgrid'){
+    const d=el('div','q');d.append(el('div','lab',`<span class="n">Q${++qn}</span>${esc(q.label)}`));
+    const g=el('div','numgrid');
+    q.items.forEach(it=>{const c=el('div','cell');c.append(el('label','',esc(it.label)));
+      const w=el('div');const i=el('input');i.type='number';i.min=0;i.step='any';i.inputMode='decimal';i.dataset.path=`${q.id}|${it.key}`;i.value=state[i.dataset.path]??'';w.append(i);
+      if(q.unit)w.append(el('span','unit',q.unit));c.append(w);g.append(c)});
+    d.append(g);return d}
+  if(q.type==='matrix'){
+    const d=el('div','q');d.append(el('div','lab',`<span class="n">Q${++qn}</span>${esc(q.label)}`));
+    const t=el('div','tbl');const tb=el('table','mx');
+    tb.innerHTML='<thead><tr><th>环节</th>'+q.cols.map(c=>`<th>${esc(c.label)}</th>`).join('')+'</tr></thead>';
+    const body=el('tbody');
+    q.rows.forEach(r=>{const tr=el('tr');tr.append(el('td','rl',esc(r.label)));
+      q.cols.forEach(c=>{const td=el('td');const p=`${q.id}|${r.key}|${c.key}`;
+        if(c.type==='select'){const s=el('select');s.dataset.path=p;s.append(new Option('请选择',''));c.options.forEach(o=>s.append(new Option(o,o)));s.value=state[p]||'';td.append(s)}
+        else{const i=el('input');i.type='number';i.min=0;i.step='any';i.dataset.path=p;i.value=state[p]??'';i.style.maxWidth='90px';td.append(i)}
+        tr.append(td)});body.append(tr)});
+    tb.append(body);t.append(tb);d.append(t);return d}
+  return qWrap(q,q.id,false)}
+// 妙思追问：依赖题已作答且没选妙思→显示“原因”；选了妙思→显示“改进”；未作答→都隐藏
+function followShow(node){
+  const watch=node.dataset.follow,mode=node.dataset.fmode;
+  const v=state[watch]||[],picked=Array.isArray(v)&&v.length>0;
+  const hasM=picked&&v.includes('妙思');
+  return mode==='improve'?hasM:(picked&&!hasM);
+}
+function refreshFollowups(){
+  document.querySelectorAll('.q[data-follow]').forEach(node=>{
+    const show=followShow(node);
+    node.style.display=show?'':'none';
+    if(!show){ // 隐藏时清掉答案，避免脏数据进汇总
+      const w=allQs.find(x=>x.q.id===node.dataset.qid);
+      if(w){delete state[w.q.id];delete state[w.q.id+'|other'];}
+    }
+  });
+}
+function render(){
+  const app=$('#app');
+  SEC.forEach((s,si)=>{
+    const sec=el('section','sec');sec.id='sec-'+s.id;
+    sec.append(el('h2','',`<span class="no">${si+1}</span>${esc(s.title)}`));
+    if(s.intro)sec.append(el('div','intro',esc(s.intro)));
+    if(s.flow){const w=el('div','flowwrap');w.append($('#flowTpl').content.cloneNode(true));sec.append(w)}
+    s.blocks.forEach(b=>{
+      const bl=el('div','block');
+      bl.append(el('h3','',(b.tag?`<span class="tag">${esc(b.tag)}</span>`:'')+esc(b.title)));
+      if(b.sub)bl.append(el('div','sub',esc(b.sub)));
+      if(b.eg)bl.append(el('div','eg',b.eg));
+      b.qs.forEach(q=>bl.append(renderQuestion(q)));sec.append(bl)});
+    app.append(sec)});
+  refreshFollowups()}
+
+/* ================= 数据汇总 ================= */
+function leaves(q){
+  const out=[],add=(id,path,label,f)=>out.push({id,path,label,f});
+  if(q.type==='numgrid')q.items.forEach(it=>add(`${q.id}.${it.key}`,`${q.id}|${it.key}`,`${q.label}｜${it.label}`,{type:'number'}));
+  else if(q.type==='matrix')q.rows.forEach(r=>q.cols.forEach(c=>add(`${q.id}.${r.key}.${c.key}`,`${q.id}|${r.key}|${c.key}`,`${q.label}｜${r.label}｜${c.label}`,c)));
+  else if(q.type==='cards'){
+    const items=cardItems(q);let list=items;
+    if(q.pick){add(q.id,q.id+'|picked',q.label,{type:'pick',q});const pk=state[q.id+'|picked']||[];list=items.filter(i=>pk.includes(i.key))}
+    list.forEach(it=>q.fields.forEach(f=>add(`${q.id}.${it.key}.${f.key}`,`${q.id}|${it.key}|${f.key}`,`${q.label}｜${it.label}｜${f.label}`,f)))}
+  else add(q.id,q.id,q.label,q);
+  return out}
+function answered(l){const v=state[l.path];
+  if(l.f.type==='pick')return Array.isArray(v)&&v.length>0;
+  if(Array.isArray(v))return v.length>0||!!(state[l.path+'|other']||'').trim();
+  return v!==undefined&&v!==null&&String(v).trim()!==''||!!(state[l.path+'|other']||'').trim()}
+function fmt(l){const v=state[l.path],o=(state[l.path+'|other']||'').trim();
+  if(l.f.type==='pick'){const items=cardItems(l.f.q);return (v||[]).map(k=>(items.find(i=>i.key===k)||{}).label).filter(Boolean).join('、')}
+  if(l.f.type==='multi'){const a=[...(v||[])];if(o)a.push('其他：'+o);return a.join('、')}
+  let s=v==null?'':String(v).trim();if(o)s+=(s?'；':'')+'其他：'+o;return s}
+// 当前可见的题（隐藏的妙思追问不计入进度和导出）
+function activeEntries(){
+  return allQs.filter(({q})=>{
+    if(!q.follow)return true;
+    const node=document.querySelector(`.q[data-qid="${q.id}"]`);
+    return !node||node.style.display!=='none';
+  })}
+function progress(){
+  let tot=0,done=0;activeEntries().forEach(({q})=>leaves(q).forEach(l=>{tot++;if(answered(l))done++}));
+  const p=tot?Math.round(done/tot*100):0;$('#pb').style.width=p+'%';$('#pt').textContent='可跳过，不用填完'}
+function rows(){
+  const r=[];activeEntries().forEach(({sec,block,q})=>leaves(q).forEach(l=>r.push({sec:`${sec.title} / ${block.title}`,id:l.id,label:l.label,ans:fmt(l)})));return r}
+
+/* ================= 事件 ================= */
+const app=$('#app');
+function onInput(e){
+  const t=e.target,p=t.dataset&&t.dataset.path;if(!p)return;
+  const sel=t.type==='checkbox'||t.type==='radio'||t.tagName==='SELECT';
+  if(e.type==='input'&&sel)return;if(e.type==='change'&&!sel)return;
+  if(t.type==='checkbox'){
+    const grp=[...app.querySelectorAll('input[type=checkbox]')].filter(x=>x.dataset.path===p);
+    const max=+t.dataset.max||0,on=grp.filter(x=>x.checked);
+    if(max&&on.length>max){t.checked=false;toast(`最多选 ${max} 项`);return}
+    state[p]=on.map(x=>x.value)}
+  else state[p]=t.value;
+  refreshFollowups();
+  persist();
+  if(t.dataset.rerender)renderQ(t.dataset.rerender);
+  progress()}
+app.addEventListener('input',onInput);app.addEventListener('change',onInput);
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-add]');if(!b)return;
+  const qid=b.dataset.add,i=$('#add-'+qid),name=i.value.trim();if(!name){toast('先输入名称');return}
+  const cu=state[qid+'|custom']=state[qid+'|custom']||[];const key='x'+Date.now();
+  cu.push({key,label:name,desc:'自己添加'});
+  (state[qid+'|picked']=state[qid+'|picked']||[]).push(key);
+  persist();renderQ(qid);progress()});
+
+function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function meta(){return{company:(state.A_company||'').trim(),name:(state.A_name||'').trim(),time:new Date().toLocaleString('zh-CN',{hour12:false})}}
+const fname=ext=>{const m=meta();const d=new Date();const ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  return `素材投放工作流问卷_${(m.company||'未命名').replace(/[\\/:*?"<>|\s]/g,'')}_${ds}.${ext}`};
+const csvEsc=s=>'"'+String(s).replace(/"/g,'""')+'"';
+function makeCsv(){const m=meta();const head=['公司','填写人','提交时间','区块','题号','题目','答案'];
+  const lines=[head.map(csvEsc).join(',')];
+  rows().forEach(r=>lines.push([m.company,m.name,m.time,r.sec,r.id,r.label,r.ans].map(csvEsc).join(',')));
+  return '\ufeff'+lines.join('\r\n')}
+function makeText(){const m=meta();let cur='';const out=[`【素材投放工作流问卷】${m.company}｜${m.name}｜${m.time}`];
+  rows().forEach(r=>{if(!r.ans)return;if(r.sec!==cur){cur=r.sec;out.push('\n■ '+cur)}out.push(`${r.label}：${r.ans}`)});return out.join('\n')}
+$('#btnFinish').onclick=()=>{
+  if(!(state.A_company||'').trim()||!(state.A_name||'').trim()){toast('请先填写公司名称和你的姓名');document.getElementById('sec-A').scrollIntoView();return}
+  // 校验所有可见的必填题（妙思追问 + 标 required 的题）
+  let firstBad=null;
+  activeEntries().forEach(({q})=>{
+    if(!q.follow&&!q.required)return;
+    if(q.follow&&!followShow(document.querySelector(`.q[data-qid="${q.id}"]`)))return;
+    const v=state[q.id];
+    const ok=Array.isArray(v)?(v.length>0||!!(state[q.id+'|other']||'').trim()):!!(String(v||'').trim()||(state[q.id+'|other']||'').trim());
+    if(!ok&&!firstBad)firstBad=q.id;
+  });
+  if(firstBad){
+    toast('请填写标注“必填”的题目');
+    const node=document.querySelector(`.q[data-qid="${firstBad}"]`);
+    if(node)node.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  const r=rows();const n=r.filter(x=>x.ans).length;
+  $('#mSummary').textContent=`共 ${r.length} 个填写项，已填 ${n} 项。没填的项也会留空保存，没关系。`;$('#modal').classList.add('on')};
+$('#mClose').onclick=()=>$('#modal').classList.remove('on');
+$('#dlCsv').onclick=()=>{download(fname('csv'),makeCsv(),'text/csv;charset=utf-8');toast('已下载，请把文件发给我们')};
+$('#dlJson').onclick=()=>{download(fname('json'),JSON.stringify({meta:meta(),answers:rows(),raw:state},null,1),'application/json');toast('备份已下载')};
+$('#cpTxt').onclick=async()=>{const t=makeText();try{await navigator.clipboard.writeText(t);toast('已复制！去微信长按输入框粘贴发送')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();toast('已复制！去微信长按输入框粘贴发送')}};
+$('#btnClear').onclick=()=>{if(confirm('确定清空所有已填内容吗？清空后不能恢复。')){state={};try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+
+// 真机兜底：任何脚本异常都显示出来，避免白屏无从排查
+window.addEventListener('error',function(e){
+  var box=document.getElementById('app');
+  if(box && !box.children.length){
+    box.innerHTML='<div style="background:#fff;border-radius:14px;padding:20px;margin:16px;color:#e0443a;line-height:1.8">'+
+      '<b>页面加载遇到问题</b><br><span id="errDetail" style="color:#26324d;font-size:13px"></span><br>'+
+      '<span style="color:#6a7488;font-size:13px">请把这个提示截图发给对接同事。</span></div>';
+    var d=document.getElementById('errDetail');if(d)d.textContent=String(e.message||e.error||'未知错误');
+  }
+});
+try{render();progress();}
+catch(err){
+  var box=document.getElementById('app');
+  if(box)box.innerHTML='<div style="background:#fff;border-radius:14px;padding:20px;margin:16px;color:#e0443a">'+
+    '<b>页面渲染失败</b><br><span style="color:#26324d;font-size:13px">'+String(err&&err.message||err)+'</span></div>';
+  throw err;
+}
+</script>
+</body>
+</html>
