@@ -186,7 +186,7 @@ const SEC=[
   Q('multi','C2_tool','搬运 / AI复刻用的工具（必填，可多选）',{options:['妙思','剪映','即梦','可灵','海螺','Vidu','ComfyUI','扣子','数字人工具','WorkBuddy','豆包','元宝','外包 / 代理做'],other:true,required:true,hint:'工具＝你打开操作的软件或平台；它调用的AI模型在下面一题选。无限画布类请在“其他”写具体产品名。'}),
   followQ('C2_tool_why','C2_tool','上面没选妙思，主要是因为？（必填，可多选）'),
   improveQ('C2_tool_improve','C2_tool'),
-  Q('multi','C2_model','用到的大模型',{options:MODEL_VIDEO,other:true,hint:'大模型＝工具背后调用的AI，如 Seedance、HY4、Minimax。'}),
+  Q('multi','C2_model','用到的大模型（必填，可多选）',{options:MODEL_VIDEO,other:true,required:true,hint:'大模型＝工具背后调用的AI，如 Seedance、HY4、Minimax。'}),
   ...painQs('C2',['不知道怎么搬运 / 复刻','人物或产品对不上（变形、包装不对）','画面一看就是AI，显得假','抽卡太多，浪费钱','不会写提示词','审核不通过','第三方工具太贵舍不得买','人少，没人专门做'],'例：AI一天能多出20条测试素材')
  ]},
  {tag:'第三步',title:'上线后：复盘、沉淀、混剪',sub:'',qs:[
