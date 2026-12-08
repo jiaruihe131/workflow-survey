@@ -181,23 +181,23 @@ const SEC=[
   Q('multi','C1_frame_model','拆框架用的大模型（必填，可多选）',{options:MODEL_LIST,other:true,required:true,hideIf:MANUAL_HIDE}),
   Q('single','C1_match_how','拆好框架后，对照自己的素材库找能用的素材，怎么做？',{options:['人工翻素材库','用工具自动匹配','让AI帮忙对照','没做这一步']}),
   Q('multi','C1_match_tool','素材匹配用的工具',{options:['云管家','飞书 / 多维表格','Excel','网盘文件夹'],other:true}),
-  ...painQs('C1',['不知道参考谁的素材','不知道怎么扒脚本','拆出来的框架太泛，不好用','素材库太乱，找不到','第三方工具太贵舍不得买','人少，没人专门做'],'例：每天看一个榜单就够，不用到处刷')
+  ...painQs('C1',['不知道参考谁的素材','不知道怎么扒脚本','拆出来的框架太泛，不好用','素材库太乱，找不到','第三方工具太贵舍不得买','人少，没人专门做'],'例：每天看一个榜单就够，不用到处刷',true)
  ]},
  {tag:'第二步',title:'匹配度差得远时，先做一批（搬运 / AI复刻）',sub:'“工具”是做图做视频的软件，“大模型”是背后出画面的AI，都可选可写。',qs:[
   Q('multi','C2_tool','搬运 / AI复刻用的工具（必填，可多选）',{options:['妙思','剪映','即梦','可灵','海螺','Vidu','ComfyUI','扣子','数字人工具','WorkBuddy','豆包','元宝','外包 / 代理做'],other:true,required:true,hint:'工具＝你打开操作的软件或平台；它调用的AI模型在下面一题选。无限画布类请在“其他”写具体产品名。'}),
   followQ('C2_tool_why','C2_tool','上面没选妙思，主要是因为？（必填，可多选）'),
   improveQ('C2_tool_improve','C2_tool'),
   Q('multi','C2_model','用到的大模型（必填，可多选）',{options:MODEL_VIDEO,other:true,required:true,hint:'大模型＝工具背后调用的AI，如 Seedance、HY4、Minimax。'}),
-  ...painQs('C2',['不知道怎么搬运 / 复刻','人物或产品对不上（变形、包装不对）','画面一看就是AI，显得假','抽卡太多，浪费钱','不会写提示词','审核不通过','第三方工具太贵舍不得买','人少，没人专门做'],'例：AI一天能多出20条测试素材')
+  ...painQs('C2',['不知道怎么搬运 / 复刻','人物或产品对不上（变形、包装不对）','画面一看就是AI，显得假','抽卡太多，浪费钱','不会写提示词','审核不通过','第三方工具太贵舍不得买','人少，没人专门做'],'例：AI一天能多出20条测试素材',true)
  ]},
  {tag:'第三步',title:'上线后：复盘、沉淀、混剪',sub:'',qs:[
   Q('multi','C3_review_tool','复盘用什么工具？（必填，可多选）',{options:['WorkBuddy','AdBuddy','豆包','元宝','ADQ后台','人工看Excel / 报表'],other:true,required:true}),
-  Q('multi','C3_review_model','复盘用到的大模型？',{options:MODEL_LIST,other:true}),
-  Q('multi','C3_store_tool','好素材沉淀在哪？',{options:['云管家','网盘（微盘 / 飞书等）','电脑本地文件夹'],other:true}),
+  Q('multi','C3_review_model','复盘用到的大模型？（必填，可多选）',{options:MODEL_LIST,other:true,required:true}),
+  Q('multi','C3_store_tool','好素材沉淀在哪？（必填，可多选）',{options:['云管家','网盘（微盘 / 飞书等）','电脑本地文件夹'],other:true,required:true}),
   ...painQs('C3a',['数据散在好几个地方','看完数据，不知道怎么改素材','复盘结论没记下来','素材越存越多，找不到','没人整理','第三方工具太贵舍不得买','人少，没时间做'],'例：AI直接告诉我哪条素材该放量'),
   Q('multi','C3_mix_tool','混剪用什么？（必填，可多选）',{options:['全靠人工剪','筷子','飞流','剪映'],other:true,required:true}),
-  Q('numgrid','C3_mix_num','混剪产量（大概就行）',{unit:'条',items:[{key:'man',label:'人工：一个人一天能混剪几条'},{key:'tool',label:'工具：一天能出几条'}]}),
-  Q('single','C3_mix_enough','混剪的数量，符合预期吗？',{options:['够用','基本够用','有点不够','差很多，明显不够']}),
+  Q('numgrid','C3_mix_num','混剪产量（大概就行，必填）',{unit:'条',required:true,items:[{key:'man',label:'人工：一个人一天能混剪几条'},{key:'tool',label:'工具：一天能出几条'}]}),
+  Q('single','C3_mix_enough','混剪的数量，符合预期吗？（必填）',{options:['够用','基本够用','有点不够','差很多，明显不够'],required:true}),
   ...painQs('C3b',['人少导致每天的素材产出少','第三方工具太贵舍不得买','第三方工具的混剪能力不如预期','不知道怎么降低混剪的创意重复度','混剪出来质量差、前后不连贯','怕平台判重复、限流'],'例：以前1人1天混剪20条，现在能到200条',true)
  ]}
 ]},
@@ -294,7 +294,7 @@ function renderQuestion(q){
     if(q.hint)d.append(el('div','hint',esc(q.hint)));
     const box=el('div');box.id='qbox-'+q.id;fillCards(q,box);d.append(box);return d}
   if(q.type==='numgrid'){
-    const d=el('div','q');d.append(el('div','lab',`<span class="n">Q${++qn}</span>${esc(q.label)}`));
+    const d=el('div','q');d.dataset.qid=q.id;d.append(el('div','lab',`<span class="n">Q${++qn}</span>${esc(q.label)}`+(q.required?'<span class="req">*</span>':'')));
     const g=el('div','numgrid');
     q.items.forEach(it=>{const c=el('div','cell');c.append(el('label','',esc(it.label)));
       const w=el('div');const i=el('input');i.type='number';i.min=0;i.step='any';i.inputMode='decimal';i.dataset.path=`${q.id}|${it.key}`;i.value=state[i.dataset.path]??'';w.append(i);
@@ -426,8 +426,9 @@ $('#btnFinish').onclick=()=>{
     if(!q.follow&&!q.required)return;
     const qnode=document.querySelector(`.q[data-qid="${q.id}"]`);
     if(qnode&&!qVisible(qnode))return;
-    const v=state[q.id];
-    const ok=Array.isArray(v)?(v.length>0||!!(state[q.id+'|other']||'').trim()):!!(String(v||'').trim()||(state[q.id+'|other']||'').trim());
+    let ok;
+    if(q.type==='numgrid'){ok=q.items.some(it=>String(state[q.id+'|'+it.key]||'').trim()!=='')}
+    else{const v=state[q.id];ok=Array.isArray(v)?(v.length>0||!!(state[q.id+'|other']||'').trim()):!!(String(v||'').trim()||(state[q.id+'|other']||'').trim())}
     if(!ok&&!firstBad)firstBad=q.id;
   });
   if(firstBad){
