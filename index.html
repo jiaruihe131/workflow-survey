@@ -147,7 +147,7 @@ const painQs=(p,opts,eg,solvedRequired=false)=>[
   Q('multi',p+'_pain','现在最大的痛点是什么？（必填，可多选）',{options:opts,other:true,cls:'pain',required:true})
 ];
 // 工具＝人打开操作的软件/平台；大模型＝工具背后调用的模型
-const TOOL_FRAME=['妙思','飞瓜','蝉妈妈','WorkBuddy','豆包','元宝'];
+const TOOL_FRAME=['妙思','WorkBuddy','豆包','元宝'];
 const MODEL_LIST=['Kimi','Seedance','HY4（腾讯混元）','Minimax','DeepSeek','ChatGPT','通义千问','Claude'];
 const MODEL_VIDEO=['Seedance','Seedream','HY4（腾讯混元）','Minimax','Sora','Veo','Nano Banana','Midjourney','通义万相'];
 // 没选妙思时的必填追问：follow=依赖的题目id
