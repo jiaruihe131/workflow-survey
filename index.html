@@ -151,6 +151,7 @@ const TOOL_FRAME=['妙思','飞瓜','蝉妈妈','WorkBuddy','豆包','元宝'];
 const MODEL_LIST=['Kimi','Seedance','HY4（腾讯混元）','Minimax','DeepSeek','ChatGPT','通义千问','Claude'];
 const MODEL_VIDEO=['Seedance','Seedream','HY4（腾讯混元）','Minimax','Sora','Veo','Nano Banana','Midjourney','通义万相'];
 // 没选妙思时的必填追问：follow=依赖的题目id
+const MANUAL_HIDE={q:'C1_frame_how',v:'全靠人工'};
 const MIAOSI_OPTS=['妙思里的素材太少','妙思产出效果不好','不知道妙思 / 没听说过','妙思价格太贵','妙思不好用 / 操作复杂','一直在用其他工具'];
 const MIAOSI_IMPROVE=['素材 / 创意库再多一些','生成效果再好一点','价格再便宜一点','操作再简单一点','生成速度再快一点','和投放数据打通','支持更多风格 / 场景'];
 // why=没选妙思时出现；improve=选了妙思时出现
@@ -173,11 +174,11 @@ const SEC=[
   Q('multi','C1_source','爆款素材从哪里看？（必填，可多选）',{options:['妙思','飞瓜','蝉妈妈','广大大','自己刷抖音 / 视频号 / 小红书','微信广告后台','同行 / 代理商分享'],other:true,required:true}),
   followQ('C1_source_why','C1_source','上面没选妙思，主要是因为？（必填，可多选）'),
   improveQ('C1_source_improve','C1_source'),
-  Q('single','C1_frame_how','把爆款拆成框架（开头怎么抓人、中间讲什么、结尾怎么促单），怎么做？（必填，选“没做这一步”也可）',{options:['全靠人工','人工 + AI大模型','第三方工具','没做这一步'],required:true}),
-  Q('multi','C1_frame_tool','拆框架用的工具',{options:TOOL_FRAME,other:true}),
-  followQ('C1_frame_tool_why','C1_frame_tool','上面没选妙思，主要是因为？（必填，可多选）'),
-  improveQ('C1_frame_tool_improve','C1_frame_tool'),
-  Q('multi','C1_frame_model','拆框架用的大模型',{options:MODEL_LIST,other:true}),
+  Q('single','C1_frame_how','把爆款拆成框架（开头怎么抓人、中间讲什么、结尾怎么促单），怎么做？（必填，选“没做这一步”也可）',{options:['全靠人工','人工+第三方工具','第三方工具','没做这一步'],required:true}),
+  Q('multi','C1_frame_tool','拆框架用的工具（必填，可多选）',{options:TOOL_FRAME,other:true,required:true,hideIf:MANUAL_HIDE}),
+  {...followQ('C1_frame_tool_why','C1_frame_tool','上面没选妙思，主要是因为？（必填，可多选）'),hideIf:MANUAL_HIDE},
+  {...improveQ('C1_frame_tool_improve','C1_frame_tool'),hideIf:MANUAL_HIDE},
+  Q('multi','C1_frame_model','拆框架用的大模型（必填，可多选）',{options:MODEL_LIST,other:true,required:true,hideIf:MANUAL_HIDE}),
   Q('single','C1_match_how','拆好框架后，对照自己的素材库找能用的素材，怎么做？',{options:['人工翻素材库','用工具自动匹配','让AI帮忙对照','没做这一步']}),
   Q('multi','C1_match_tool','素材匹配用的工具',{options:['云管家','飞书 / 多维表格','Excel','网盘文件夹'],other:true}),
   ...painQs('C1',['不知道参考谁的素材','不知道怎么扒脚本','拆出来的框架太泛，不好用','素材库太乱，找不到','第三方工具太贵舍不得买','人少，没人专门做'],'例：每天看一个榜单就够，不用到处刷')
@@ -268,7 +269,7 @@ function control(path,f){
   return w}
 let qn=0;
 function qWrap(q,path,sub){
-  const d=el('div','q');d.dataset.qid=q.id;if(q.follow){d.dataset.follow=q.follow;d.dataset.fmode=q.fmode||'why';}
+  const d=el('div','q');d.dataset.qid=q.id;if(q.follow){d.dataset.follow=q.follow;d.dataset.fmode=q.fmode||'why';}if(q.hideIf){d.dataset.hideIfQ=q.hideIf.q;d.dataset.hideIfV=q.hideIf.v;}
   const lab=el('div','lab',(sub?'':`<span class="n">Q${++qn}</span>`)+esc(q.label)+(q.required?'<span class="req">*</span>':''));
   d.append(lab);if(q.hint)d.append(el('div','hint',esc(q.hint)));
   d.append(control(path,q));return d}
@@ -318,9 +319,15 @@ function followShow(node){
   const hasM=picked&&v.includes('妙思');
   return mode==='improve'?hasM:(picked&&!hasM);
 }
+function qVisible(node){
+  if(node.dataset.follow&&!followShow(node))return false;
+  const hq=node.dataset.hideIfQ;
+  if(hq&&state[hq]===node.dataset.hideIfV)return false;
+  return true;
+}
 function refreshFollowups(){
-  document.querySelectorAll('.q[data-follow]').forEach(node=>{
-    const show=followShow(node);
+  document.querySelectorAll('.q[data-follow],.q[data-hide-if-q]').forEach(node=>{
+    const show=qVisible(node);
     node.style.display=show?'':'none';
     if(!show){ // 隐藏时清掉答案，避免脏数据进汇总
       const w=allQs.find(x=>x.q.id===node.dataset.qid);
@@ -366,9 +373,8 @@ function fmt(l){const v=state[l.path],o=(state[l.path+'|other']||'').trim();
 // 当前可见的题（隐藏的妙思追问不计入进度和导出）
 function activeEntries(){
   return allQs.filter(({q})=>{
-    if(!q.follow)return true;
     const node=document.querySelector(`.q[data-qid="${q.id}"]`);
-    return !node||node.style.display!=='none';
+    return !node||qVisible(node);
   })}
 function progress(){
   let tot=0,done=0;activeEntries().forEach(({q})=>leaves(q).forEach(l=>{tot++;if(answered(l))done++}));
@@ -418,7 +424,8 @@ $('#btnFinish').onclick=()=>{
   let firstBad=null;
   activeEntries().forEach(({q})=>{
     if(!q.follow&&!q.required)return;
-    if(q.follow&&!followShow(document.querySelector(`.q[data-qid="${q.id}"]`)))return;
+    const qnode=document.querySelector(`.q[data-qid="${q.id}"]`);
+    if(qnode&&!qVisible(qnode))return;
     const v=state[q.id];
     const ok=Array.isArray(v)?(v.length>0||!!(state[q.id+'|other']||'').trim()):!!(String(v||'').trim()||(state[q.id+'|other']||'').trim());
     if(!ok&&!firstBad)firstBad=q.id;
